@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户反馈 - 游泳课程管理系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container narrow">
+        <header class="header">
+            <h1>用户反馈</h1>
+            <p class="subtitle">欢迎提交课程体验与意见建议</p>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section class="form-card">
+            <form method="post">
+                <label for="experience">课程体验</label>
+                <textarea id="experience" name="experience" rows="5" placeholder="请输入您的课程体验"></textarea>
+
+                <label for="suggestion">意见建议</label>
+                <textarea id="suggestion" name="suggestion" rows="5" placeholder="请输入您的意见或建议"></textarea>
+
+                <button type="submit">提交反馈</button>
+            </form>
+        </section>
+
+        <div class="footer-nav">
+            <a href="{{ url_for('index') }}">返回首页</a>
+        </div>
+    </div>
+</body>
+</html>

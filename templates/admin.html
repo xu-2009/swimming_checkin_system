@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理查看 - 游泳课程管理系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>管理查看页面</h1>
+            <p class="subtitle">查看签到记录与用户反馈</p>
+        </header>
+
+        <div class="admin-grid">
+            <section class="list-card">
+                <h2>签到记录</h2>
+                {% if checkins %}
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>姓名</th>
+                                    <th>手机号</th>
+                                    <th>课程信息</th>
+                                    <th>签到时间</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in checkins %}
+                                <tr>
+                                    <td>{{ item.name }}</td>
+                                    <td>{{ item.phone }}</td>
+                                    <td>{{ item.course }}</td>
+                                    <td>{{ item.checkin_time }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="empty">暂无签到记录。</p>
+                {% endif %}
+            </section>
+
+            <section class="list-card">
+                <h2>用户反馈</h2>
+                {% if feedbacks %}
+                    <div class="feedback-list">
+                        {% for item in feedbacks %}
+                        <div class="feedback-item">
+                            <p><strong>课程体验：</strong>{{ item.experience or '未填写' }}</p>
+                            <p><strong>意见建议：</strong>{{ item.suggestion or '未填写' }}</p>
+                            <p class="time">{{ item.submit_time }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="empty">暂无用户反馈。</p>
+                {% endif %}
+            </section>
+        </div>
+
+        <div class="footer-nav">
+            <a href="{{ url_for('index') }}">返回首页</a>
+        </div>
+    </div>
+</body>
+</html>

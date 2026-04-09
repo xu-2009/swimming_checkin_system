@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>沈阳建筑大学游泳课程管理系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>沈阳建筑大学游泳馆</h1>
+            <p class="subtitle">游泳课程管理系统 MVP</p>
+        </header>
+
+        <main class="card-grid">
+            <a class="feature-card" href="{{ url_for('checkin') }}">
+                <h2>学员签到</h2>
+                <p>填写姓名、手机号和课程信息，快速完成签到打卡。</p>
+            </a>
+
+            <a class="feature-card" href="{{ url_for('feedback') }}">
+                <h2>用户反馈</h2>
+                <p>提交课程体验与意见建议，帮助持续优化服务。</p>
+            </a>
+
+            <a class="feature-card" href="{{ url_for('navigation') }}">
+                <h2>导航入口</h2>
+                <p>预留校内地图与路线指引功能入口，便于后续接入。</p>
+            </a>
+
+            <a class="feature-card" href="{{ url_for('admin') }}">
+                <h2>管理查看</h2>
+                <p>查看近期签到记录与用户反馈，便于线下运营管理。</p>
+            </a>
+        </main>
+    </div>
+</body>
+</html>

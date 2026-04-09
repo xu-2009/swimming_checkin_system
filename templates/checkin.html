@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学员签到 - 游泳课程管理系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container narrow">
+        <header class="header">
+            <h1>学员签到</h1>
+            <p class="subtitle">请填写基本信息完成签到</p>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section class="form-card">
+            <form method="post">
+                <label for="name">姓名</label>
+                <input type="text" id="name" name="name" placeholder="请输入姓名" required>
+
+                <label for="phone">手机号</label>
+                <input type="tel" id="phone" name="phone" placeholder="请输入手机号" required>
+
+                <label for="course">课程信息</label>
+                <input type="text" id="course" name="course" placeholder="如：少儿基础班 / 成人进阶班" required>
+
+                <button type="submit">确认签到</button>
+            </form>
+        </section>
+
+        <div class="footer-nav">
+            <a href="{{ url_for('index') }}">返回首页</a>
+        </div>
+    </div>
+</body>
+</html>

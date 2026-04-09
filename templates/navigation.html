@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>导航入口 - 游泳课程管理系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container narrow">
+        <header class="header">
+            <h1>导航功能入口</h1>
+            <p class="subtitle">当前版本为预留区域</p>
+        </header>
+
+        <section class="info-card">
+            <h2>后续版本规划</h2>
+            <ul>
+                <li>接入沈阳建筑大学校内地图</li>
+                <li>提供前往游泳馆路线指引</li>
+                <li>支持馆内功能区定位说明</li>
+            </ul>
+            <p class="hint">当前 MVP 版本暂未接入实际导航服务，后续可在此页面扩展地图与路线功能。</p>
+        </section>
+
+        <div class="footer-nav">
+            <a href="{{ url_for('index') }}">返回首页</a>
+        </div>
+    </div>
+</body>
+</html>
